@@ -1,0 +1,52 @@
+EXAMPLE 1: Merge equivalent accepting states
+Input transition table:
+q0 ['q1', 'q2'] 
+q1 ['q1', 'q2'] accepting
+q2 ['q1', 'q2'] accepting
+Backward depths: {'q0': 1, 'q1': 0, 'q2': 0}
+Coarse partition: [['q0'], ['q1', 'q2']]
+Final partition: [['q0'], ['q1', 'q2']]
+Splitting rounds: 0
+Original states: 3 | Minimal states: 2
+Minimal transition table:
+M0 ['M1', 'M1'] 
+M1 ['M1', 'M1'] accepting
+Language equivalent: True
+'' False False
+'0' True True
+'1' True True
+'10' True True
+'11' True True
+'110' True True
+
+EXAMPLE 2: Refinement splits an initial block
+Input transition table:
+s ['p', 'q'] 
+p ['f', 'p'] 
+q ['f', 'dead'] 
+f ['f', 'f'] accepting
+dead ['dead', 'dead'] 
+Backward depths: {'s': 2, 'p': 1, 'q': 1, 'f': 0, 'dead': None}
+Coarse partition: [['s'], ['p', 'q'], ['f'], ['dead']]
+Final partition: [['s'], ['p'], ['q'], ['f'], ['dead']]
+Splitting rounds: 1
+Original states: 5 | Minimal states: 5
+Minimal transition table:
+M0 ['M1', 'M2'] 
+M1 ['M3', 'M1'] 
+M2 ['M3', 'M4'] 
+M3 ['M3', 'M3'] accepting
+M4 ['M4', 'M4'] 
+Language equivalent: True
+'' False False
+'0' False False
+'1' False False
+'10' True True
+'11' False False
+'110' False False
+
+EXAMPLE 3: Paper-style distinct accepting identities
+Per-final coarse partition: [['q0'], ['q1'], ['q2']]
+Final partition: [['q0'], ['q1'], ['q2']]
+Original states: 3 | Minimal labeled states: 3
+Accepting labels preserved: True
